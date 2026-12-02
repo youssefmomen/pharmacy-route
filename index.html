@@ -61,7 +61,7 @@ const save=()=>{try{localStorage.setItem("ph.v1",JSON.stringify(T))}catch(e){ale
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dist=m=>m<1000?"~"+Math.round(m/10)*10+" م":"~"+(m/1000).toFixed(1)+" كم";
 function nextOffer(id){T[id]=T[id]||{};let q=T[id].q3;if(!Array.isArray(q)||!q.length){q=O.map((_,i)=>i);for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}if(T[id].l3!=null&&q[q.length-1]==T[id].l3&&q.length>1){q.unshift(q.pop())}}const k=q.pop();T[id].q3=q;T[id].l3=k;T[id].c3=(T[id].c3||0)+1;save();return O[k]}
-const offerMsg=o=>"🔥💊 *عروض كريم فارما* 💊🔥\n✨ خاص بعملاء SUPER ✨\n\n💊 *"+o[0]+"*\n"+(o[1]?"💰 السعر: *"+o[1]+" ج*\n":"")+"🏷️ خصم: *"+o[2]+"%* 🔥\n\nللطلب كلمني دلوقتي، الكميات محدودة ⏳";
+const offerMsg=()=>"🔥💊 *عروض كريم فارما* 💊🔥\n✨ خاص بعملاء SUPER ✨\n📅 عروض يوم 3/12/2026\n━━━━━━━━━━━━━━\n\n"+O.map(o=>"💊 *"+o[0]+"*\n🏷️ خصم: *"+o[2]+"%* 🔥").join("\n\n")+"\n\n━━━━━━━━━━━━━━\n⏳ العرض اليوم وحتى انتهاء العرض أو نفاد الكمية\nللطلب كلمني دلوقتي 📞";
 const tel=p=>p.replace(/[^\d+]/g,"");
 const disp=p=>{const x=p.replace(/^\+20/,"").replace(/\s/g,"");return x.startsWith("0")?x:"0"+x};
 const mob=p=>/^\+20 ?1[0125]/.test(p);
@@ -78,7 +78,7 @@ function R(){
  +'<div class="ed '+(o?"o":"")+'"><label>الحالة<select data-k="s" data-i="'+p.id+'">'+S.map(([k,l])=>'<option value="'+k+'"'+((t.s||"")==k?" selected":"")+">"+l+"</option>").join("")+'</select></label><label>آخر زيارة<input type="date" data-k="v" data-i="'+p.id+'" value="'+esc(t.v)+'"></label><label>الخصم اللي عرضه عليك<input data-k="d" data-i="'+p.id+'" value="'+esc(t.d)+'" placeholder="مثلاً 12% على الأدوية"></label><label>ملاحظات<textarea rows="3" data-k="n" data-i="'+p.id+'">'+esc(t.n)+"</textarea></label></div></div>"}).join("")||"<p>مفيش نتايج.</p>";
 }
 document.addEventListener("click",e=>{const w=e.target.dataset.w,dx=e.target.dataset.x,rr=e.target.dataset.r;
-if(w){const p=D.find(z=>z.id==w);const o=nextOffer(w);const num=tel(p.ph).replace("+",""),tx=encodeURIComponent(offerMsg(o)),web="https://wa.me/"+num+"?text="+tx;R();if(/Android/i.test(navigator.userAgent)){location.href="intent://send?phone="+num+"&text="+tx+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(web)+";end"}else{window.open(web,"_blank")}return}
+if(w){const p=D.find(z=>z.id==w);T[w]=T[w]||{};T[w].c3=(T[w].c3||0)+1;save();const num=tel(p.ph).replace("+",""),tx=encodeURIComponent(offerMsg()),web="https://wa.me/"+num+"?text="+tx;R();if(/Android/i.test(navigator.userAgent)){location.href="intent://send?phone="+num+"&text="+tx+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(web)+";end"}else{window.open(web,"_blank")}return}
 if(dx){if(confirm("تحذف الصيدلية دي؟ تقدر ترجعها من فلتر المحذوفة")){T[dx]=T[dx]||{};T[dx].x=1;save();R()}return}
 if(rr){T[rr]=T[rr]||{};delete T[rr].x;save();R();return}
 const f=e.target.dataset.f,x=e.target.dataset.e;if(f){flt=f;R()}if(x){open=open==x?null:+x;R()}});
